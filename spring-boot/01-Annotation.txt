@@ -1,0 +1,53 @@
+# Spring Boot Annotations
+
+=================================================
+
+1) @SpringBootApplication is the combination of:-
+
+    a) @Configuration
+    b) @EnableAutoConfiguration
+    c) @ComponentScan
+
+A) @Configuration:-
+Tells Spring that the class contains bean definitions and application configuration.
+
+B) @EnableAutoConfiguration:-
+Automatically configures Spring Boot based on project dependencies and settings.
+
+C) @ComponentScan:-
+Scans packages to find and register Spring components as beans.
+
+=================================================
+
+2) @Component:-
+Marks a class as a Spring-managed bean so it can be automatically detected and managed by the Spring container.
+
+=================================================
+
+3) @Service:-
+Marks a class as the service layer. It contains the business logic of the application.
+
+=================================================
+
+4) @Repository:-
+Marks a class as the data access layer. It is used to interact with the database and handles database-related exceptions.
+
+=================================================
+
+5) @Controller vs @RestController:-
+
+@Controller:
+Used for MVC applications. Returns a view (HTML/JSP).
+
+@RestController:
+Used for REST APIs. Returns data directly (JSON/XML). It is a combination of @Controller + @ResponseBody.
+
+=================================================
+
+6) @Autowired:-
+Automatically injects (provides) the required dependency into a class.
+
+=================================================
+
+7) @Bean:-
+Creates and registers a bean manually inside a class annotated with @Configuration.

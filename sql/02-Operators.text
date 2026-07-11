@@ -1,0 +1,112 @@
+# AND / OR / BETWEEN / IN / NOT IN / < / > / = / !=
+
+==============================
+
+1) Get data using AND?
+
+=> SELECT * FROM table_name WHERE condition1 AND condition2;
+
+Example:
+SELECT * FROM students
+WHERE age < 18 AND city = "Delhi";
+
+==============================
+
+2) Get data using OR?
+
+=> SELECT * FROM table_name WHERE condition1 OR condition2;
+
+Example:
+SELECT * FROM students
+WHERE city = "Delhi" OR city = "Mumbai";
+
+==============================
+
+3) Get data in a range (BETWEEN)?
+
+=> SELECT * FROM table_name
+   WHERE column_name BETWEEN value1 AND value2;
+
+Example:
+SELECT * FROM students
+WHERE age BETWEEN 18 AND 20;
+
+==============================
+
+4) Use AND & OR together?
+
+=> SELECT * FROM table_name
+   WHERE condition1 AND (condition2 OR condition3);
+
+Example:
+SELECT * FROM students
+WHERE age < 18
+AND (city = "Delhi" OR city = "Mumbai");
+
+==============================
+
+5) Get data using IN?
+
+=> SELECT * FROM table_name
+   WHERE column_name IN (value1, value2, ...);
+
+Example:
+SELECT * FROM students
+WHERE city IN ("Delhi", "Mumbai");
+
+==============================
+
+6) Exclude data using NOT IN?
+
+=> SELECT * FROM table_name
+   WHERE column_name NOT IN (value1, value2, ...);
+
+Example:
+SELECT * FROM students
+WHERE city NOT IN ("Delhi", "Mumbai");
+
+==============================
+
+7) Comparison Operators
+
+Equal to (=)
+Example:
+SELECT * FROM students
+WHERE age = 18;
+
+------------------------------
+
+Not Equal to (!=)
+Example:
+SELECT * FROM students
+WHERE age != 18;
+
+------------------------------
+
+Greater Than (>)
+Example:
+SELECT * FROM students
+WHERE age > 18;
+
+------------------------------
+
+Less Than (<)
+Example:
+SELECT * FROM students
+WHERE age < 18;
+
+------------------------------
+
+Greater Than or Equal To (>=)
+Example:
+SELECT * FROM students
+WHERE age >= 18;
+
+------------------------------
+
+Less Than or Equal To (<=)
+Example:
+SELECT * FROM students
+WHERE age <= 18;
+
+==============================

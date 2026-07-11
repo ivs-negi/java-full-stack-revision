@@ -1,0 +1,79 @@
+# ORDER BY / LIMIT / LIKE
+
+================================
+
+1) Get data in sorted order?
+
+=> SELECT * FROM table_name
+   ORDER BY column_name ASC | DESC;
+
+Example:
+SELECT * FROM students
+ORDER BY age ASC;
+
+SELECT * FROM students
+ORDER BY age DESC;
+
+=================================
+
+2) Get limited number of rows?
+
+=> SELECT * FROM table_name
+   LIMIT number;
+
+Example:
+SELECT * FROM students
+LIMIT 5;
+
+With condition:
+SELECT * FROM students
+WHERE age < 18
+LIMIT 5;
+
+================================
+
+3) Use ORDER BY and LIMIT together?
+
+=> SELECT * FROM table_name
+   ORDER BY column_name DESC
+   LIMIT number;
+
+Example:
+SELECT * FROM students
+ORDER BY age DESC
+LIMIT 5;
+
+================================
+
+4) Get prefix data (starts with)?
+
+=> SELECT * FROM table_name
+   WHERE column_name LIKE "A%";
+
+Example:
+SELECT * FROM students
+WHERE name LIKE "A%";
+
+=================================
+
+5) Get suffix data (ends with)?
+
+=> SELECT * FROM table_name
+   WHERE column_name LIKE "%i";
+
+Example:
+SELECT * FROM students
+WHERE name LIKE "%i";
+
+==================================
+
+6) Get data containing specific text?
+
+=> SELECT * FROM table_name
+   WHERE column_name LIKE "%an%";
+
+Example:
+SELECT * FROM students
+WHERE name LIKE "%an%";
+
+==================================

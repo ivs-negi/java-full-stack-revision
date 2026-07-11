@@ -1,0 +1,89 @@
+1) View existing databases?
+
+=> SHOW DATABASES;
+
+==================================
+
+2) Create a new database?
+
+=> CREATE DATABASE database_name;
+
+Example:
+CREATE DATABASE school_db;
+
+==================================
+
+3) Use a database?
+
+=> USE database_name;
+
+Example:
+USE school_db;
+
+==================================
+
+4) Delete a database?
+
+=> DROP DATABASE database_name;
+
+Example:
+DROP DATABASE school_db;
+
+==================================
+
+5) Create a table?
+
+=> CREATE TABLE table_name (
+    column1 data_type,
+    column2 data_type,
+    ...
+);
+
+Example:
+CREATE TABLE students (
+    id INT,
+    name VARCHAR(50),
+    age INT
+);
+
+==================================
+
+6) Insert data into a table?
+
+=> INSERT INTO table_name(column1, column2)
+   VALUES(value1, value2);
+
+Example:
+INSERT INTO students(id, name) VALUES
+(101, "Vijay Singh Negi"),
+(102, "Mohit Singh Negi"),
+(103, "Shobhit Singh Negi");
+
+==================================
+
+7) View all table data?
+
+=> SELECT * FROM table_name;
+
+Example:
+SELECT * FROM students;
+
+==================================
+
+8) View specific columns?
+
+=> SELECT column1, column2 FROM table_name;
+
+Example:
+SELECT name, age FROM students;
+
+==================================
+
+9) View data with a condition?
+
+=> SELECT * FROM table_name WHERE condition;
+
+Example:
+SELECT * FROM students WHERE age < 18;
+
+==================================
