@@ -1,0 +1,133 @@
+HTTP / REST / JSON — REFERENCE NOTES
+
+
+1. HTTP
+
+HTTP (HyperText Transfer Protocol) is the protocol used for communication
+between a client and a server.
+
+Key Points:
+- Client sends a request; server returns a response
+- Used for websites and REST APIs
+- Stateless: each request is independent
+- Uses request and response
+
+Example:
+
+  GET /api/users HTTP/1.1
+
+Common Mistake: Thinking HTTP stores user session automatically — it is
+stateless.
+
+
+2. REST
+
+REST (Representational State Transfer) is an architectural style for
+designing web APIs.
+
+Key Points:
+- Uses HTTP for communication
+- Works with resources (e.g., /users, /products)
+- Uses standard HTTP methods (GET, POST, PUT, DELETE, PATCH)
+- Responses are usually JSON
+
+Example:
+
+  GET /api/employees
+
+Common Mistake: Calling every HTTP API a REST API; REST follows specific
+principles.
+
+
+3. JSON
+
+JSON (JavaScript Object Notation) is a lightweight format for exchanging
+data.
+
+Key Points:
+- Stores data as key-value pairs
+- Easy for humans and machines to read
+- Most common format in REST APIs
+- Keys and string values use double quotes
+
+Example:
+
+  {
+    "id": 1,
+    "name": "Vijay",
+    "salary": 50000
+  }
+
+Common Mistake: Using single quotes (') instead of double quotes (").
+
+
+4. HTTP METHODS
+
+HTTP methods define the action to perform on a resource.
+
+Key Points:
+- GET    -> Read data
+- POST   -> Create data
+- PUT    -> Replace data
+- PATCH  -> Update part of data
+- DELETE -> Remove data
+
+Example:
+
+  DELETE /api/employees/1
+
+Common Mistake: Using GET to modify data.
+
+
+5. MOST USED HTTP METHODS
+
+The five methods used in almost every REST API are GET, POST, PUT, PATCH,
+and DELETE.
+
+Key Points:
+- GET    -> Fetch resource
+- POST   -> Create resource
+- PUT    -> Replace entire resource
+- PATCH  -> Update specific fields
+- DELETE -> Delete resource
+
+Example (Spring Boot):
+
+  @GetMapping("/employees")
+  @PostMapping("/employees")
+  @PutMapping("/employees/{id}")
+  @PatchMapping("/employees/{id}")
+  @DeleteMapping("/employees/{id}")
+
+Common Mistake: Using POST for updates instead of PUT or PATCH.
+
+
+6. PUT vs PATCH
+
+PUT replaces the entire resource; PATCH updates only the specified fields.
+
+Key Points:
+- PUT   -> Full update
+- PATCH -> Partial update
+- PUT usually sends all fields
+- PATCH sends only changed fields
+- Use PATCH to avoid overwriting unchanged data
+
+Example:
+
+  PUT
+
+  {
+    "name": "Vijay",
+    "salary": 60000,
+    "department": "IT"
+  }
+
+  PATCH
+
+  {
+    "salary": 60000
+  }
+
+Common Mistake: Sending only one field with PUT, which can unintentionally
+overwrite other fields if the server expects a complete resource.
