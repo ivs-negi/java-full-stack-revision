@@ -1,0 +1,109 @@
+JPA / HIBERNATE / SPRING DATA JPA — REFERENCE NOTES
+
+
+1. JPA
+
+JPA (Java Persistence API) is a Java specification for mapping Java objects
+to database tables (ORM).
+
+Key Points:
+- Specification, not an implementation
+- Maps Java objects <-> Database tables
+- Uses annotations like @Entity, @Id
+- Requires an implementation like Hibernate
+
+Example:
+
+  @Entity
+  public class Employee {
+      @Id
+      private Long id;
+  }
+
+Common Mistake: Thinking JPA is Hibernate. JPA is only the specification.
+
+
+2. HIBERNATE
+
+Hibernate is the most popular implementation of JPA.
+
+Key Points:
+- Implements the JPA specification
+- Generates SQL automatically
+- Handles CRUD operations
+- Reduces JDBC boilerplate code
+
+Example:
+
+  employeeRepository.save(employee);
+
+Common Mistake: Confusing Hibernate with Spring Data JPA.
+
+
+3. SPRING DATA JPA
+
+Spring Data JPA simplifies database operations by providing ready-made
+repository interfaces on top of JPA.
+
+Key Points:
+- Built on JPA
+- Usually uses Hibernate underneath
+- Eliminates most DAO/Repository implementation code
+- Generates queries from method names
+
+Example:
+
+  List<Employee> findByDepartment(String department);
+
+Common Mistake: Writing implementation code for repository methods that
+Spring Data JPA can generate automatically.
+
+
+4. REPOSITORY LAYER
+
+The Repository layer communicates directly with the database.
+
+Key Points:
+- Performs CRUD operations
+- Uses JpaRepository
+- Called by the Service layer
+- Keeps database logic separate from business logic
+
+Example:
+
+  @Repository
+  public interface EmployeeRepository
+          extends JpaRepository<Employee, Long> {
+  }
+
+Common Mistake: Putting business logic inside the Repository instead of the
+Service layer.
+
+
+5. JPAREPOSITORY
+
+JpaRepository is a Spring Data JPA interface that provides ready-made CRUD
+and pagination methods.
+
+Key Points:
+- Extends PagingAndSortingRepository
+- Supports CRUD, Pagination, and Sorting
+- No implementation class required
+- You can add custom finder methods
+
+Example:
+
+  public interface EmployeeRepository
+          extends JpaRepository<Employee, Long> {
+  }
+
+Built-in methods:
+
+  save(employee);
+  findById(id);
+  findAll();
+  deleteById(id);
+  existsById(id);
+
+Common Mistake: Creating a class to implement JpaRepository; Spring Boot
+generates the implementation automatically.
