@@ -1,112 +1,87 @@
-# AND / OR / BETWEEN / IN / NOT IN / < / > / = / !=
+SQL — AND / OR / BETWEEN / IN / NOT IN / COMPARISON OPERATORS
 
-==============================
 
-1) Get data using AND?
+1. GET DATA USING AND?
 
-=> SELECT * FROM table_name WHERE condition1 AND condition2;
+  SELECT * FROM table_name WHERE condition1 AND condition2;
 
-Example:
-SELECT * FROM students
-WHERE age < 18 AND city = "Delhi";
+  Example:
+  SELECT * FROM students
+  WHERE age < 18 AND city = "Delhi";
 
-==============================
 
-2) Get data using OR?
+2. GET DATA USING OR?
 
-=> SELECT * FROM table_name WHERE condition1 OR condition2;
+  SELECT * FROM table_name WHERE condition1 OR condition2;
 
-Example:
-SELECT * FROM students
-WHERE city = "Delhi" OR city = "Mumbai";
+  Example:
+  SELECT * FROM students
+  WHERE city = "Delhi" OR city = "Mumbai";
 
-==============================
 
-3) Get data in a range (BETWEEN)?
+3. GET DATA IN A RANGE (BETWEEN)?
 
-=> SELECT * FROM table_name
-   WHERE column_name BETWEEN value1 AND value2;
+  SELECT * FROM table_name
+  WHERE column_name BETWEEN value1 AND value2;
 
-Example:
-SELECT * FROM students
-WHERE age BETWEEN 18 AND 20;
+  Example:
+  SELECT * FROM students
+  WHERE age BETWEEN 18 AND 20;
 
-==============================
 
-4) Use AND & OR together?
+4. USE AND & OR TOGETHER?
 
-=> SELECT * FROM table_name
-   WHERE condition1 AND (condition2 OR condition3);
+  SELECT * FROM table_name
+  WHERE condition1 AND (condition2 OR condition3);
 
-Example:
-SELECT * FROM students
-WHERE age < 18
-AND (city = "Delhi" OR city = "Mumbai");
+  Example:
+  SELECT * FROM students
+  WHERE age < 18
+  AND (city = "Delhi" OR city = "Mumbai");
 
-==============================
 
-5) Get data using IN?
+5. GET DATA USING IN?
 
-=> SELECT * FROM table_name
-   WHERE column_name IN (value1, value2, ...);
+  SELECT * FROM table_name
+  WHERE column_name IN (value1, value2, ...);
 
-Example:
-SELECT * FROM students
-WHERE city IN ("Delhi", "Mumbai");
+  Example:
+  SELECT * FROM students
+  WHERE city IN ("Delhi", "Mumbai");
 
-==============================
 
-6) Exclude data using NOT IN?
+6. EXCLUDE DATA USING NOT IN?
 
-=> SELECT * FROM table_name
-   WHERE column_name NOT IN (value1, value2, ...);
+  SELECT * FROM table_name
+  WHERE column_name NOT IN (value1, value2, ...);
 
-Example:
-SELECT * FROM students
-WHERE city NOT IN ("Delhi", "Mumbai");
+  Example:
+  SELECT * FROM students
+  WHERE city NOT IN ("Delhi", "Mumbai");
 
-==============================
 
-7) Comparison Operators
+7. COMPARISON OPERATORS
 
-Equal to (=)
-Example:
-SELECT * FROM students
-WHERE age = 18;
+  Equal to (=)
+    SELECT * FROM students
+    WHERE age = 18;
 
-------------------------------
+  Not Equal to (!=)
+    SELECT * FROM students
+    WHERE age != 18;
 
-Not Equal to (!=)
-Example:
-SELECT * FROM students
-WHERE age != 18;
+  Greater Than (>)
+    SELECT * FROM students
+    WHERE age > 18;
 
-------------------------------
+  Less Than (<)
+    SELECT * FROM students
+    WHERE age < 18;
 
-Greater Than (>)
-Example:
-SELECT * FROM students
-WHERE age > 18;
+  Greater Than or Equal To (>=)
+    SELECT * FROM students
+    WHERE age >= 18;
 
-------------------------------
-
-Less Than (<)
-Example:
-SELECT * FROM students
-WHERE age < 18;
-
-------------------------------
-
-Greater Than or Equal To (>=)
-Example:
-SELECT * FROM students
-WHERE age >= 18;
-
-------------------------------
-
-Less Than or Equal To (<=)
-Example:
-SELECT * FROM students
-WHERE age <= 18;
-
-==============================
+  Less Than or Equal To (<=)
+    SELECT * FROM students
+    WHERE age <= 18;

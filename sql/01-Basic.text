@@ -1,89 +1,82 @@
-1) View existing databases?
+SQL BASICS — REFERENCE NOTES
 
-=> SHOW DATABASES;
 
-==================================
+1. VIEW EXISTING DATABASES?
 
-2) Create a new database?
+  SHOW DATABASES;
 
-=> CREATE DATABASE database_name;
 
-Example:
-CREATE DATABASE school_db;
+2. CREATE A NEW DATABASE?
 
-==================================
+  CREATE DATABASE database_name;
 
-3) Use a database?
+  Example:
+  CREATE DATABASE school_db;
 
-=> USE database_name;
 
-Example:
-USE school_db;
+3. USE A DATABASE?
 
-==================================
+  USE database_name;
 
-4) Delete a database?
+  Example:
+  USE school_db;
 
-=> DROP DATABASE database_name;
 
-Example:
-DROP DATABASE school_db;
+4. DELETE A DATABASE?
 
-==================================
+  DROP DATABASE database_name;
 
-5) Create a table?
+  Example:
+  DROP DATABASE school_db;
 
-=> CREATE TABLE table_name (
-    column1 data_type,
-    column2 data_type,
-    ...
-);
 
-Example:
-CREATE TABLE students (
-    id INT,
-    name VARCHAR(50),
-    age INT
-);
+5. CREATE A TABLE?
 
-==================================
+  CREATE TABLE table_name (
+      column1 data_type,
+      column2 data_type,
+      ...
+  );
 
-6) Insert data into a table?
+  Example:
+  CREATE TABLE students (
+      id INT,
+      name VARCHAR(50),
+      age INT
+  );
 
-=> INSERT INTO table_name(column1, column2)
-   VALUES(value1, value2);
 
-Example:
-INSERT INTO students(id, name) VALUES
-(101, "Vijay Singh Negi"),
-(102, "Mohit Singh Negi"),
-(103, "Shobhit Singh Negi");
+6. INSERT DATA INTO A TABLE?
 
-==================================
+  INSERT INTO table_name(column1, column2)
+  VALUES(value1, value2);
 
-7) View all table data?
+  Example:
+  INSERT INTO students(id, name) VALUES
+  (101, "Vijay Singh Negi"),
+  (102, "Mohit Singh Negi"),
+  (103, "Shobhit Singh Negi");
 
-=> SELECT * FROM table_name;
 
-Example:
-SELECT * FROM students;
+7. VIEW ALL TABLE DATA?
 
-==================================
+  SELECT * FROM table_name;
 
-8) View specific columns?
+  Example:
+  SELECT * FROM students;
 
-=> SELECT column1, column2 FROM table_name;
 
-Example:
-SELECT name, age FROM students;
+8. VIEW SPECIFIC COLUMNS?
 
-==================================
+  SELECT column1, column2 FROM table_name;
 
-9) View data with a condition?
+  Example:
+  SELECT name, age FROM students;
 
-=> SELECT * FROM table_name WHERE condition;
 
-Example:
-SELECT * FROM students WHERE age < 18;
+9. VIEW DATA WITH A CONDITION?
 
-==================================
+  SELECT * FROM table_name WHERE condition;
+
+  Example:
+  SELECT * FROM students WHERE age < 18;

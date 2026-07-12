@@ -1,79 +1,71 @@
-# ORDER BY / LIMIT / LIKE
+SQL — ORDER BY / LIMIT / LIKE
 
-================================
 
-1) Get data in sorted order?
+1. GET DATA IN SORTED ORDER?
 
-=> SELECT * FROM table_name
-   ORDER BY column_name ASC | DESC;
+  SELECT * FROM table_name
+  ORDER BY column_name ASC | DESC;
 
-Example:
-SELECT * FROM students
-ORDER BY age ASC;
+  Example:
+  SELECT * FROM students
+  ORDER BY age ASC;
 
-SELECT * FROM students
-ORDER BY age DESC;
+  SELECT * FROM students
+  ORDER BY age DESC;
 
-=================================
 
-2) Get limited number of rows?
+2. GET LIMITED NUMBER OF ROWS?
 
-=> SELECT * FROM table_name
-   LIMIT number;
+  SELECT * FROM table_name
+  LIMIT number;
 
-Example:
-SELECT * FROM students
-LIMIT 5;
+  Example:
+  SELECT * FROM students
+  LIMIT 5;
 
-With condition:
-SELECT * FROM students
-WHERE age < 18
-LIMIT 5;
+  With condition:
+  SELECT * FROM students
+  WHERE age < 18
+  LIMIT 5;
 
-================================
 
-3) Use ORDER BY and LIMIT together?
+3. USE ORDER BY AND LIMIT TOGETHER?
 
-=> SELECT * FROM table_name
-   ORDER BY column_name DESC
-   LIMIT number;
+  SELECT * FROM table_name
+  ORDER BY column_name DESC
+  LIMIT number;
 
-Example:
-SELECT * FROM students
-ORDER BY age DESC
-LIMIT 5;
+  Example:
+  SELECT * FROM students
+  ORDER BY age DESC
+  LIMIT 5;
 
-================================
 
-4) Get prefix data (starts with)?
+4. GET PREFIX DATA (STARTS WITH)?
 
-=> SELECT * FROM table_name
-   WHERE column_name LIKE "A%";
+  SELECT * FROM table_name
+  WHERE column_name LIKE "A%";
 
-Example:
-SELECT * FROM students
-WHERE name LIKE "A%";
+  Example:
+  SELECT * FROM students
+  WHERE name LIKE "A%";
 
-=================================
 
-5) Get suffix data (ends with)?
+5. GET SUFFIX DATA (ENDS WITH)?
 
-=> SELECT * FROM table_name
-   WHERE column_name LIKE "%i";
+  SELECT * FROM table_name
+  WHERE column_name LIKE "%i";
 
-Example:
-SELECT * FROM students
-WHERE name LIKE "%i";
+  Example:
+  SELECT * FROM students
+  WHERE name LIKE "%i";
 
-==================================
 
-6) Get data containing specific text?
+6. GET DATA CONTAINING SPECIFIC TEXT?
 
-=> SELECT * FROM table_name
-   WHERE column_name LIKE "%an%";
+  SELECT * FROM table_name
+  WHERE column_name LIKE "%an%";
 
-Example:
-SELECT * FROM students
-WHERE name LIKE "%an%";
-
-==================================
+  Example:
+  SELECT * FROM students
+  WHERE name LIKE "%an%";

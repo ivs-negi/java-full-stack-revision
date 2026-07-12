@@ -1,85 +1,82 @@
-# Spring Boot Annotations
+SPRING BOOT ANNOTATIONS — REFERENCE NOTES
 
-=================================================
 
-1) @SpringBootApplication is the combination of:-
+1. @SpringBootApplication
 
-    a) @Configuration
-    b) @EnableAutoConfiguration
-    c) @ComponentScan
+Combination of three annotations:
+  a) @Configuration
+  b) @EnableAutoConfiguration
+  c) @ComponentScan
 
-A) @Configuration:-
-Contains bean definitions and application configuration.
+  a) @Configuration
+     Contains bean definitions and application configuration.
 
-B) @EnableAutoConfiguration:-
-Automatically configures Spring Boot based on dependencies.
+  b) @EnableAutoConfiguration
+     Automatically configures Spring Boot based on dependencies.
 
-C) @ComponentScan:-
-Scans packages and registers Spring beans automatically.
+  c) @ComponentScan
+     Scans packages and registers Spring beans automatically.
 
-=================================================
 
-2) @Component:-
+2. @Component
+
 Marks a class as a Spring-managed bean.
 
-=================================================
 
-3) @Service:-
+3. @Service
+
 Marks a class that contains business logic.
 
-=================================================
 
-4) @Repository:-
+4. @Repository
+
 Marks a class that handles database operations.
 
-=================================================
 
-5) @Controller vs @RestController:-
+5. @Controller vs @RestController
 
-@Controller:-
-Returns views (HTML/JSP).
+  @Controller
+     Returns views (HTML/JSP).
 
-@RestController:-
-Returns data (JSON/XML) for REST APIs.
+  @RestController
+     Returns data (JSON/XML) for REST APIs.
 
-=================================================
 
-6) @Autowired:-
+6. @Autowired
+
 Automatically injects a required dependency.
 
-=================================================
 
-7) @Bean:-
+7. @Bean
+
 Creates and registers a bean manually.
 
-=================================================
 
-8) @RequestMapping:-
+8. @RequestMapping
+
 Maps HTTP requests to a class or method.
 
-=================================================
 
-9) @RequestBody:-
+9. @RequestBody
+
 Converts the request body (JSON) into a Java object.
 
-=================================================
 
-10) @PathVariable:-
+10. @PathVariable
+
 Reads values from the URL path.
 
-=================================================
 
-11) @RequestParam:-
+11. @RequestParam
+
 Reads values from query parameters.
 
-=================================================
 
-12) @Valid:-
+12. @Valid
+
 Validates request data using validation annotations.
 
-=================================================
 
-13) @ResponseBody:-
+13. @ResponseBody
+
 Returns the method result directly as JSON/XML instead of a view.
-
-=================================================

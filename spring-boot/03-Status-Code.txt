@@ -1,57 +1,50 @@
-# HTTP Status Codes
+HTTP STATUS CODES — REFERENCE NOTES
 
-===========================
 
-1xx – Informational (Request received)
+1XX — INFORMATIONAL (Request received)
 
-100 Continue
-101 Switching Protocols
-102 Processing
-103 Early Hints
+  100  Continue
+  101  Switching Protocols
+  102  Processing
+  103  Early Hints
 
-===========================
 
-2xx – Success (Request successful)
+2XX — SUCCESS (Request successful)
 
-200 OK
-201 Created
-202 Accepted
-204 No Content
+  200  OK
+  201  Created
+  202  Accepted
+  204  No Content
 
-===========================
 
-3xx – Redirection (Further action needed)
+3XX — REDIRECTION (Further action needed)
 
-300 Multiple Choices
-301 Moved Permanently
-302 Found
-304 Not Modified
-307 Temporary Redirect
-308 Permanent Redirect
+  300  Multiple Choices
+  301  Moved Permanently
+  302  Found
+  304  Not Modified
+  307  Temporary Redirect
+  308  Permanent Redirect
 
-===========================
 
-4xx – Client Error (Problem in the request)
+4XX — CLIENT ERROR (Problem in the request)
 
-400 Bad Request
-401 Unauthorized
-403 Forbidden
-404 Not Found
-405 Method Not Allowed
-408 Request Timeout
-409 Conflict
-415 Unsupported Media Type
-422 Unprocessable Entity
-429 Too Many Requests
+  400  Bad Request
+  401  Unauthorized
+  403  Forbidden
+  404  Not Found
+  405  Method Not Allowed
+  408  Request Timeout
+  409  Conflict
+  415  Unsupported Media Type
+  422  Unprocessable Entity
+  429  Too Many Requests
 
-===========================
 
-5xx – Server Error (Problem on the server)
+5XX — SERVER ERROR (Problem on the server)
 
-500 Internal Server Error
-501 Not Implemented
-502 Bad Gateway
-503 Service Unavailable
-504 Gateway Timeout
-
-===========================
+  500  Internal Server Error
+  501  Not Implemented
+  502  Bad Gateway
+  503  Service Unavailable
+  504  Gateway Timeout

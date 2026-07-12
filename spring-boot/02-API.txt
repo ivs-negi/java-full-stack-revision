@@ -1,21 +1,24 @@
-# APIs
+APIs — REFERENCE NOTES
 
-================================================
 
-1) What is API?
+1. WHAT IS API?
 
-API (Application Programming Interface) is a medium that allows two applications to communicate and exchange data.
+API (Application Programming Interface) is a medium that allows two
+applications to communicate and exchange data.
 
-=================================================
 
-2) What is REST API?
+2. WHAT IS REST API?
 
-A REST API is an API that follows REST principles and uses HTTP methods (GET, POST, PUT, DELETE) to perform operations on resources.
+A REST API is an API that follows REST principles and uses HTTP methods
+(GET, POST, PUT, DELETE) to perform operations on resources.
 
-=================================================
 
-3) What are REST principles?
+3. WHAT ARE REST PRINCIPLES?
 
-REST principles are a set of rules for designing REST APIs, such as client-server architecture, stateless communication, uniform interface, cacheability, layered system, and optional code-on-demand.
-
-=================================================
+REST principles are a set of rules for designing REST APIs, such as:
+- Client-server architecture
+- Stateless communication
+- Uniform interface
+- Cacheability
+- Layered system
+- Code-on-demand (optional)
