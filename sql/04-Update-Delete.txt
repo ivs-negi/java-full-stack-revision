@@ -1,0 +1,127 @@
+# One-line Revision 📌
+
+* **UPDATE** → Modify existing records.
+* **DELETE** → Delete selected rows.
+* **TRUNCATE** → Remove all rows, keep the table.
+* **DROP** → Delete the entire table permanently.
+
+=================================================================
+
+# SQL UPDATE
+
+UPDATE :- is used to modify existing records in a table.
+
+
+-> Syntax
+
+UPDATE table_name 
+SET column1 = value1,
+    column2 = value2
+WHERE condition;
+
+
+Example 1: Update one row
+
+UPDATE emp
+SET salary = 60000
+WHERE id = 1;
+
+
+Example 2: Update multiple columns
+
+UPDATE emp
+SET salary = 70000,
+    department = 'IT'
+WHERE id = 2;
+
+
+Example 3: Update multiple rows
+
+UPDATE emp
+SET department = 'Low Salary'
+WHERE salary < 50000;
+
+
+-> Without WHERE ⚠️
+
+UPDATE emp
+SET department = 'IT';
+
+This updates **every row** in the table.
+
+
+===================================================================
+
+
+# SQL DELETE
+
+`DELETE` is used to remove records (rows) from a table.
+
+
+-> Syntax
+
+DELETE FROM table_name
+WHERE condition;
+
+
+Example 1: Delete one row
+
+DELETE FROM emp
+WHERE id = 5;
+
+
+Example 2: Delete multiple rows
+
+DELETE FROM emp
+WHERE salary < 30000;
+
+
+-> Without WHERE ⚠️
+
+DELETE FROM emp;
+
+Deletes all rows, but the table structure remains.
+
+=======================================================================================
+
+# UPDATE vs DELETE
+
+| UPDATE                    | DELETE                    |
+| ------------------------- | ------------------------- |
+| Modifies existing data    | Removes rows              |
+| Table remains             | Table remains             |
+| Uses `SET`                | Doesn't use `SET`         |
+| Usually used with `WHERE` | Usually used with `WHERE` |
+
+========================================================================================
+
+# DELETE vs TRUNCATE vs DROP
+
+| Command    | Deletes Data  | Deletes Table Structure   | Can Use WHERE  |
+| ---------- | ------------  | -----------------------   | -------------  |
+| `DELETE`   | ✅ Yes        | ❌ No                    | ✅ Yes         |
+| `TRUNCATE` | ✅ All rows   | ❌ No                    | ❌ No          |
+| `DROP`     | ✅ All rows   | ✅ Yes                   | ❌ No          |
+
+
+# Examples
+
+1) Delete specific rows:
+
+DELETE FROM emp
+WHERE department = 'HR';
+
+
+2) Delete all rows:
+
+DELETE FROM emp;
+
+
+3) Remove all rows faster:
+
+TRUNCATE TABLE emp;
+
+
+4) Delete the entire table:
+
+DROP TABLE emp;
