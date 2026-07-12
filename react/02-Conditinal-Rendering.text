@@ -1,0 +1,84 @@
+REACT CONDITIONAL RENDERING — REFERENCE NOTES
+
+
+CONDITIONAL RENDERING
+
+Conditional rendering displays different UI based on a condition.
+
+Key Points:
+- Use if...else for complex logic (outside JSX)
+- Use Ternary (? :) to choose between two elements
+- Use && to render something only when a condition is true
+- Use null to render nothing
+- Choose the method based on the complexity of the condition
+
+Example:
+
+function App() {
+  const isLoggedIn = true;
+  return (
+    <h1>{isLoggedIn ? "Welcome" : "Please Login"}</h1>
+  );
+}
+
+Common Mistake: Writing if directly inside JSX — return <h1>{if (...)}</h1>  [NOT ALLOWED]
+
+
+1. IF...ELSE
+
+Use when the logic is complex or spans multiple lines.
+
+Example:
+
+function App() {
+  const isLoggedIn = true;
+  if (isLoggedIn) {
+    return <h1>Welcome</h1>;
+  }
+  return <h1>Please Login</h1>;
+}
+
+
+2. TERNARY OPERATOR (? :)
+
+Use when choosing between two values or components.
+
+Example:
+
+<h1>{isLoggedIn ? "Welcome" : "Please Login"}</h1>
+
+
+3. LOGICAL AND (&&)
+
+Use when you want to show something only if the condition is true.
+
+Example:
+
+{isAdmin && <button>Delete</button>}
+
+If isAdmin is true -> Button appears.
+If false -> Nothing is rendered.
+
+
+4. RETURN NULL
+
+Use when you want to render nothing.
+
+Example:
+
+function Message({ show }) {
+  if (!show) {
+    return null;
+  }
+  return <h1>Hello!</h1>;
+}
+
+
+WHEN TO USE WHICH?
+
+  Method            Use When
+  ----------------  -------------------------------------------
+  if...else         Complex conditions or multiple statements
+  Ternary (? :)     Two possible outputs
+  &&                Show UI only if condition is true
+  null              Hide a component completely

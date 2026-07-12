@@ -1,0 +1,176 @@
+REACT DYNAMIC VALUES — REFERENCE NOTES
+
+
+1. DYNAMIC VALUES
+
+Dynamic values are variables or expressions rendered using {} inside JSX.
+
+Key Points:
+- Use {} to embed JavaScript in JSX
+- Can render variables, state, props, function calls, or expressions
+- JSX evaluates the value and updates the UI automatically
+- Don't use {} for plain text
+
+Example:
+
+function App() {
+  const name = "Vijay";
+  const age = 23;
+
+  return <h1>{name} is {age} years old.</h1>;
+}
+
+Common Mistake: Using quotes instead of {} — <h1>"{name}"</h1> or <h1>name</h1> displays literal text instead of the variable.
+
+
+2. TYPES OF DYNAMIC VALUES
+
+Anything that is a valid JavaScript expression can be used inside {}.
+
+  Variables       -> {name}
+  State           -> {count}
+  Props           -> {props.title}
+  Expressions     -> {price * quantity}
+  Function calls  -> {getGreeting()}
+  Conditional     -> {isLoggedIn ? "Welcome" : "Login"}
+
+Example:
+
+function App({ title }) {
+  const name = "Vijay";
+  const count = 5;
+
+  return (
+    <h1>
+      {title} - {name} - {count} - {count + 1}
+    </h1>
+  );
+}
+
+Common Mistake: Using statements (if, for) directly inside {}. Only expressions are allowed.
+
+
+3. VARIABLES
+
+Use a normal JavaScript variable to display dynamic data.
+
+Example:
+
+function App() {
+  const name = "Vijay";
+  return <h1>Hello, {name}</h1>;
+}
+
+Common Mistake: Writing name instead of {name}.
+
+
+4. STATE
+
+State stores data that can change, causing React to re-render the UI.
+
+Key Points:
+- Created with useState()
+- Changed via the setter function
+- UI updates automatically
+
+Example:
+
+import { useState } from "react";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      Count: {count}
+    </button>
+  );
+}
+
+Common Mistake: Mutating state directly (count = 1) instead of using the setter.
+
+
+5. PROPS
+
+Props pass data from a parent component to a child component.
+
+Key Points:
+- Read-only
+- Passed as attributes
+- Used for component communication
+
+Example:
+
+function Greeting(props) {
+  return <h1>Hello, {props.name}</h1>;
+}
+
+function App() {
+  return <Greeting name="Vijay" />;
+}
+
+Common Mistake: Trying to modify a prop inside the child component.
+
+
+6. EXPRESSIONS
+
+An expression is JavaScript that returns a value.
+
+Key Points:
+- Can perform calculations
+- Can combine strings
+- Used directly inside {}
+
+Example:
+
+function App() {
+  const price = 100;
+  const quantity = 2;
+
+  return <h1>Total: ₹{price * quantity}</h1>;
+}
+
+Common Mistake: Using statements like if instead of expressions.
+
+
+7. FUNCTION CALLS
+
+Call a function inside JSX to display its returned value.
+
+Key Points:
+- Function must return a value
+- Executes during rendering
+- Useful for formatting data
+
+Example:
+
+function App() {
+  const getGreeting = () => "Good Morning";
+  return <h1>{getGreeting()}</h1>;
+}
+
+Common Mistake: Writing {getGreeting} instead of {getGreeting()} when you want the returned value, not the function reference.
+
+
+8. CONDITIONAL EXPRESSIONS
+
+Show different UI based on a condition using the ternary operator or &&.
+
+Key Points:
+- Ternary (? :) -> choose between two values
+- && -> render only if the condition is true
+- Used for conditional rendering
+
+Example:
+
+function App() {
+  const isLoggedIn = true;
+  return <h1>{isLoggedIn ? "Welcome" : "Please Login"}</h1>;
+}
+
+function App() {
+  const isAdmin = true;
+  return <>{isAdmin && <button>Delete</button>}</>;
+}
+
+Common Mistake: Using if directly inside JSX. Use a ternary, &&, or move the if outside JSX.

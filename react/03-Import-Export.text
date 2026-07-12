@@ -1,0 +1,66 @@
+JAVASCRIPT EXPORT / IMPORT — REFERENCE NOTES
+
+
+1. DEFAULT EXPORT / IMPORT
+
+Exports one primary value from a file; import it with any name.
+
+Key Points:
+- One default export per file
+- Import without {}
+- Imported name can be anything
+- Best for files with a single main component/function
+
+Example:
+
+// Button.js
+export default function Button() {}
+
+// App.js
+import Button from "./Button";
+
+Common Mistake: Using {} when importing a default export.
+
+
+2. NAMED EXPORT / IMPORT
+
+Exports multiple values by name; import using the exact names.
+
+Key Points:
+- Multiple named exports per file
+- Import with {}
+- Names must match (or use as)
+- Best for utility functions, constants, helpers
+
+Example:
+
+// utils.js
+export const add = () => {};
+export const sub = () => {};
+
+// App.js
+import { add, sub } from "./utils";
+
+Common Mistake: Forgetting {} or misspelling the exported name.
+
+
+3. COMBINED EXPORT / IMPORT
+
+A file contains both a default export and named exports.
+
+Key Points:
+- Can have 1 default + many named exports
+- Import default without {}
+- Import named with {}
+- Can import both in one statement
+
+Example:
+
+// api.js
+export default function api() {}
+export const BASE_URL = "http://localhost:8080";
+
+// App.js
+import api, { BASE_URL } from "./api";
+
+Common Mistake: Writing import { api } when api is the default export.
