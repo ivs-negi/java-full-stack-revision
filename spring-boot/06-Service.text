@@ -1,0 +1,81 @@
+SERVICE LAYER / LAYERED ARCHITECTURE / BUSINESS LOGIC — REFERENCE NOTES
+
+
+1. SERVICE LAYER
+
+The Service layer contains the application's business logic and acts as a
+bridge between the Controller and Repository.
+
+Key Points:
+- Receives requests from the Controller
+- Applies business rules
+- Calls the Repository for database operations
+- Marked with @Service
+
+Example:
+
+  @Service
+  public class EmployeeService {
+
+      @Autowired
+      private EmployeeRepository repository;
+
+      public Employee save(Employee employee) {
+          return repository.save(employee);
+      }
+  }
+
+Common Mistake: Putting business logic in the Controller instead of the
+Service.
+
+
+2. LAYERED ARCHITECTURE
+
+Layered Architecture separates an application into different layers, each
+with a specific responsibility.
+
+Key Points:
+- Controller  -> Handles HTTP requests/responses
+- Service     -> Contains business logic
+- Repository  -> Handles database operations
+- Database    -> Stores data
+- Improves maintainability, testing, and code organization
+
+Example:
+
+  Client
+     |
+  Controller
+     |
+  Service
+     |
+  Repository
+     |
+  Database
+
+Common Mistake: Letting the Controller access the Repository directly,
+skipping the Service layer.
+
+
+3. BUSINESS LOGIC
+
+Business logic is the set of rules that define how your application should
+behave.
+
+Key Points:
+- Represents application-specific rules
+- Usually written in the Service layer
+- Validates data before saving
+- Can involve calculations or decision-making
+
+Example:
+
+  public Employee save(Employee employee) {
+      if (employee.getSalary() < 0) {
+          throw new IllegalArgumentException("Salary cannot be negative");
+      }
+      return repository.save(employee);
+  }
+
+Common Mistake: Writing business rules in the Repository or Controller
+instead of the Service layer.
