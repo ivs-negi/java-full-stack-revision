@@ -1,0 +1,100 @@
+SQL AGGREGATE FUNCTIONS — REFERENCE NOTES
+
+
+1. AGGREGATE FUNCTIONS
+
+Aggregate functions perform calculations on multiple rows and return a single value.
+
+Key Points:
+- Works on a group of rows
+- Often used with GROUP BY
+- Ignores NULL values (except COUNT(*))
+- Common functions: COUNT, SUM, AVG, MIN, MAX
+
+Example:
+
+  SELECT AVG(salary) FROM emp;
+
+Common Mistake: Selecting non-aggregated columns without using GROUP BY.
+
+
+2. COUNT()
+
+Returns the number of rows.
+
+Key Points:
+- COUNT(*)     -> Counts all rows
+- COUNT(column) -> Counts non-NULL values
+- Commonly used to count records
+
+Example:
+
+  SELECT COUNT(*) FROM emp;
+
+Common Mistake: Assuming COUNT(column) counts NULL values.
+
+
+3. SUM()
+
+Returns the total of a numeric column.
+
+Key Points:
+- Works only with numeric data
+- Ignores NULL
+- Used for totals
+
+Example:
+
+  SELECT SUM(salary) FROM emp;
+
+Common Mistake: Using SUM() on text columns.
+
+
+4. AVG()
+
+Returns the average value of a numeric column.
+
+Key Points:
+- Ignores NULL
+- Returns a decimal if needed
+- Used for average salary, marks, etc.
+
+Example:
+
+  SELECT AVG(salary) FROM emp;
+
+Common Mistake: Expecting NULL values to affect the average.
+
+
+5. MIN()
+
+Returns the smallest value in a column.
+
+Key Points:
+- Works with numbers, dates, and text
+- Ignores NULL
+- Finds the lowest value
+
+Example:
+
+  SELECT MIN(salary) FROM emp;
+
+Common Mistake: Thinking it returns the entire row — it returns only the
+minimum value.
+
+
+6. MAX()
+
+Returns the largest value in a column.
+
+Key Points:
+- Works with numbers, dates, and text
+- Ignores NULL
+- Finds the highest value
+
+Example:
+
+  SELECT MAX(salary) FROM emp;
+
+Common Mistake: Expecting other column values from the same row without
+additional queries.
