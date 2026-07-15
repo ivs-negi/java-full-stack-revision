@@ -1,0 +1,65 @@
+SQL — GROUP BY / HAVING — REFERENCE NOTES
+
+
+1. GROUP BY
+
+GROUP BY groups rows with the same values so aggregate functions are
+calculated for each group.
+
+Key Points:
+- Used with COUNT(), SUM(), AVG(), MIN(), MAX()
+- Creates one result per group
+- Usually follows WHERE
+- Often followed by HAVING
+
+Example:
+
+  SELECT department, AVG(salary)
+  FROM emp
+  GROUP BY department;
+
+Common Mistake: Selecting a column that is neither in GROUP BY nor an
+aggregate function.
+
+
+2. HAVING
+
+HAVING filters groups after GROUP BY, while WHERE filters rows before
+grouping.
+
+Key Points:
+- Used after GROUP BY
+- Filters groups, not individual rows
+- Commonly used with aggregate functions
+- WHERE cannot use aggregate functions directly
+
+Example:
+
+  SELECT department, AVG(salary)
+  FROM emp
+  GROUP BY department
+  HAVING AVG(salary) > 50000;
+
+Common Mistake: Using WHERE AVG(salary) > 50000 instead of HAVING.
+
+
+3. WHERE vs HAVING
+
+WHERE filters rows before grouping; HAVING filters groups after grouping.
+
+Key Points:
+- WHERE  -> Before GROUP BY
+- HAVING -> After GROUP BY
+- WHERE cannot use aggregate functions
+- HAVING is designed for aggregate conditions
+
+Example:
+
+  SELECT department, COUNT(*)
+  FROM emp
+  WHERE salary > 30000
+  GROUP BY department
+  HAVING COUNT(*) >= 2;
+
+Common Mistake: Confusing row filtering (WHERE) with group filtering
+(HAVING).
