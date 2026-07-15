@@ -1,0 +1,202 @@
+SQL — TOP 5 INTERVIEW QUESTIONS PER TOPIC (30 TOTAL)
+
+For interview preparation and revision, 5 high-quality questions per
+topic are enough. They cover almost every concept without repetition.
+
+
+1. SQL BASICS (TOP 5)
+
+1. Create a students table.
+
+  CREATE TABLE students (
+      id INT,
+      name VARCHAR(50),
+      age INT
+  );
+
+2. Insert three student records.
+
+  INSERT INTO students(id, name, age)
+  VALUES
+  (101,'Vijay',23),
+  (102,'Mohit',20),
+  (103,'Shobhit',18);
+
+3. Display all students.
+
+  SELECT *
+  FROM students;
+
+4. Display only name and age.
+
+  SELECT name, age
+  FROM students;
+
+5. Display students whose age is greater than or equal to 18.
+
+  SELECT *
+  FROM students
+  WHERE age >= 18;
+
+
+2. AND / OR / BETWEEN / IN / NOT IN (TOP 5)
+
+1. Students younger than 18 and from Delhi.
+
+  SELECT *
+  FROM students
+  WHERE age < 18
+  AND city = 'Delhi';
+
+2. Students from Delhi or Mumbai.
+
+  SELECT *
+  FROM students
+  WHERE city IN ('Delhi','Mumbai');
+
+3. Students whose age is between 18 and 20.
+
+  SELECT *
+  FROM students
+  WHERE age BETWEEN 18 AND 20;
+
+4. Students from Delhi, Mumbai or Pune.
+
+  SELECT *
+  FROM students
+  WHERE city IN ('Delhi','Mumbai','Pune');
+
+5. Students not from Delhi or Mumbai.
+
+  SELECT *
+  FROM students
+  WHERE city NOT IN ('Delhi','Mumbai');
+
+
+3. ORDER BY / LIMIT / LIKE (TOP 5)
+
+1. Top 5 oldest students.
+
+  SELECT *
+  FROM students
+  ORDER BY age DESC
+  LIMIT 5;
+
+2. Top 3 youngest students.
+
+  SELECT *
+  FROM students
+  ORDER BY age ASC
+  LIMIT 3;
+
+3. Students whose names start with 'A'.
+
+  SELECT *
+  FROM students
+  WHERE name LIKE 'A%';
+
+4. Students whose names end with 'a'.
+
+  SELECT *
+  FROM students
+  WHERE name LIKE '%a';
+
+5. Students whose names contain 'an'.
+
+  SELECT *
+  FROM students
+  WHERE name LIKE '%an%';
+
+
+4. UPDATE / DELETE / TRUNCATE / DROP (TOP 5)
+
+1. Update one employee's salary.
+
+  UPDATE emp
+  SET salary = 60000
+  WHERE id = 1;
+
+2. Update department for employees earning less than 50000.
+
+  UPDATE emp
+  SET department = 'Low Salary'
+  WHERE salary < 50000;
+
+3. Delete one employee.
+
+  DELETE FROM emp
+  WHERE id = 5;
+
+4. Remove all rows but keep the table.
+
+  TRUNCATE TABLE emp;
+
+5. Delete the entire table.
+
+  DROP TABLE emp;
+
+
+5. AGGREGATE FUNCTIONS (TOP 5)
+
+1. Count all employees.
+
+  SELECT COUNT(*)
+  FROM emp;
+
+2. Find total salary.
+
+  SELECT SUM(salary)
+  FROM emp;
+
+3. Find average salary.
+
+  SELECT AVG(salary)
+  FROM emp;
+
+4. Find lowest salary.
+
+  SELECT MIN(salary)
+  FROM emp;
+
+5. Find highest salary.
+
+  SELECT MAX(salary)
+  FROM emp;
+
+
+6. GROUP BY & HAVING (TOP 5)
+
+1. Count employees in each department.
+
+  SELECT department, COUNT(*)
+  FROM emp
+  GROUP BY department;
+
+2. Find average salary of each department.
+
+  SELECT department, AVG(salary)
+  FROM emp
+  GROUP BY department;
+
+3. Departments having more than 3 employees.
+
+  SELECT department, COUNT(*)
+  FROM emp
+  GROUP BY department
+  HAVING COUNT(*) > 3;
+
+4. Departments whose average salary is greater than 50000.
+
+  SELECT department, AVG(salary)
+  FROM emp
+  GROUP BY department
+  HAVING AVG(salary) > 50000;
+
+5. Top 3 departments with the highest total salary.
+
+  SELECT department, SUM(salary) AS total_salary
+  FROM emp
+  GROUP BY department
+  ORDER BY total_salary DESC
+  LIMIT 3;
+
